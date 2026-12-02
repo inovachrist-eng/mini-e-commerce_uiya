@@ -26,12 +26,12 @@ jobs:
         with:
           php-version: "8.3"
 
-      - name: Installer Node.js 20
+      - name: Installer Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: frontend/package.json
 
       - name: 1. Vérifier la syntaxe PHP
         run: |
@@ -62,9 +62,11 @@ jobs:
             echo "JSON valides et $count images vérifiées.\n";
           '
 
-      - name: 3. Compiler Tailwind CSS
+      - name: 3. Installer les dépendances et compiler Tailwind CSS
         working-directory: frontend
         run: |
+          rm -f package-lock.json
+          npm install --no-audit --no-fund
           npm run build
 
       - name: 4. Tester la logique du panier et de l'historique
@@ -97,7 +99,7 @@ jobs:
           php -S 127.0.0.1:8001 -t frontend/src > /tmp/php.log 2>&1 &
           SERVER_PID=$!
           trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
-          sleep 1
+          sleep 2
 
           for url in / /pages /pages/index.php /pages/panier.php /pages/confirmer.php /pages/historique.php /style.css; do
             code=$(curl -sL -o /tmp/page.out -w "%{http_code}" "http://127.0.0.1:8001$url")
