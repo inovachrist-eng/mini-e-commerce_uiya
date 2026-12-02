@@ -9,11 +9,21 @@
 
 <body class="min-h-screen w-full bg-blue-950/10">
 
-  <main class="min-h-screen w-full border border-black py-8  px-4 sm:px-8 md:px-12 lg:px-16 flex flex-col gap-3">
+  <header class="fixed z-99 top-4 w-full px-4 sm:px-8 md:px-12 lg:px-16">
+    <div class="w-full flex px-4 justify-between py-3  bg-white/50 backdrop-blur-2xl shadow-xl rounded-full">
+      <h1 class="font-bold text-xl">Inova Ecommerce</h1>
 
-  <section class="w-full h-[80vh] border border-black flex flex-col lg:flex-row gap-3 p-4">
+    <div class="font-medium ">
+      <a class="w-full underline" href="panier.html">panier</a>
+    </div>
+    </div>
+  </header>
 
-    <div class="w-full bg-white shadow lg:w-[70%] lg:flex-none border border-black space-y-4 p-4">
+  <main class="min-h-screen w-full  border-black pt-24 pb-8  px-4 sm:px-8 md:px-12 lg:px-16 flex flex-col gap-3">
+
+  <section class="w-full h-[80vh] border rounded-xl flex flex-col lg:flex-row gap-3 p-4">
+
+    <div class="w-full bg-blue-700/20 flex flex-col justify-center shadow lg:w-[70%] lg:flex-none border rounded-md space-y-4 p-4">
       <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight uppercase">Inova Ecommerce</h1>
       <h2 class=" text-2xl sm:text-3xl lg:text-4xl font-medium ">Toujours disponible pour vous </h2>
       <p class=" text-sm sm:text-base ">Parcours notre catalogue, ajoute tes articles préférés à ton panier, puis envoie-nous ta commande sur WhatsApp : nous confirmons la disponibilité, le prix total et la livraison en quelques minutes.</p>
@@ -30,8 +40,8 @@
 
     </div>
 
-    <div class="w-full lg:flex-1 border border-black overflow-hidden">
-      <img class="h-full w-full object-cover hover:scale-105 duration-300 "
+    <div class="w-full lg:flex-1  rounded-md overflow-hidden shadow-xl">
+      <img class="h-full w-full object-cover rounded-md hover:scale-105 duration-300 "
       src="./public/image/home1.jpeg" alt="" srcset="">
 
     </div>
@@ -59,6 +69,12 @@
     </section>
 
   </main>
+
+  <footer class="mt-auto w-full px-4 sm:px-8 md:px-12 lg:px-16">
+    <div class="w-full border min-h-50 px-4  bg-black/30">
+        Inova econorme tout droit reservee
+    </div>
+  </footer>
 
 </body>
 </html>
