@@ -1,0 +1,114 @@
+name: Frontend CI
+
+on:
+  push:
+    paths:
+      - "frontend/**"
+      - "data.json.example"
+      - ".github/workflows/frontend-ci.yml"
+  pull_request:
+    paths:
+      - "frontend/**"
+      - "data.json.example"
+      - ".github/workflows/frontend-ci.yml"
+
+jobs:
+  verify-frontend:
+    name: Vérification du frontend (PHP + Tailwind)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+
+      - name: Installer Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: 1. Vérifier la syntaxe PHP
+        run: |
+          find frontend/src -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: 2. Valider les fichiers JSON et les images produits
+        run: |
+          php -r '
+            foreach (["data.json.example", "frontend/src/data.json"] as $f) {
+                $d = json_decode(file_get_contents($f), true);
+                if (json_last_error() !== JSON_ERROR_NONE) {
+                    fwrite(STDERR, "JSON invalide : $f\n");
+                    exit(1);
+                }
+            }
+            $data = json_decode(file_get_contents("frontend/src/data.json"), true);
+            $count = 0;
+            foreach ($data["categorie"] as $cat) {
+                foreach ($cat["contenue"] as $p) {
+                    $path = "frontend/src/" . ltrim($p["image"], "./");
+                    if (!is_file($path)) {
+                        fwrite(STDERR, "Image manquante : $path\n");
+                        exit(1);
+                    }
+                    $count++;
+                }
+            }
+            echo "JSON valides et $count images vérifiées.\n";
+          '
+
+      - name: 3. Compiler Tailwind CSS
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: 4. Tester la logique du panier et de l'historique
+        run: |
+          php -r '
+            require "frontend/src/includes/cart-gestion.php";
+            $_SESSION = [];
+
+            if (!cart_add(1, 1, 2) || cart_count() !== 2) {
+                fwrite(STDERR, "Echec cart_add / cart_count\n");
+                exit(1);
+            }
+            if (!cart_update(1, 1, 1) || cart_count() !== 1) {
+                fwrite(STDERR, "Echec cart_update\n");
+                exit(1);
+            }
+            if (cart_total() <= 0) {
+                fwrite(STDERR, "Echec cart_total\n");
+                exit(1);
+            }
+            if (!cart_confirm() || cart_count() !== 0 || count(historique_list()) !== 1) {
+                fwrite(STDERR, "Echec cart_confirm / historique_list\n");
+                exit(1);
+            }
+            echo "Tests panier et historique OK.\n";
+          '
+
+      - name: 5. Smoke test HTTP des pages PHP
+        run: |
+          php -S 127.0.0.1:8001 -t frontend/src > /tmp/php.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          sleep 1
+
+          for url in / /pages /pages/index.php /pages/panier.php /pages/confirmer.php /pages/historique.php /style.css; do
+            code=$(curl -sL -o /tmp/page.out -w "%{http_code}" "http://127.0.0.1:8001$url")
+            echo "$url -> HTTP $code"
+            if [ "$code" != "200" ]; then
+              cat /tmp/php.log
+              exit 1
+            fi
+            if grep -Eq "Fatal error|Parse error|Warning:|Notice:" /tmp/page.out; then
+              echo "Erreur PHP détectée sur $url"
+              exit 1
+            fi
+          done
