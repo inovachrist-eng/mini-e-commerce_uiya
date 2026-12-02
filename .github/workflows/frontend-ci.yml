@@ -65,7 +65,6 @@ jobs:
       - name: 3. Compiler Tailwind CSS
         working-directory: frontend
         run: |
-          npm ci
           npm run build
 
       - name: 4. Tester la logique du panier et de l'historique
