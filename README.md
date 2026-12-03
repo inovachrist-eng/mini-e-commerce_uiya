@@ -1,8 +1,12 @@
 # mini-e-commerce_uiya
 
+[![Frontend CI](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/frontend-ci.yml)
+[![Docker PR](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/docker-pr.yml/badge.svg)](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/docker-pr.yml)
+[![Docker Release](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/docker-release.yml/badge.svg)](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/docker-release.yml)
+
 Mini site e-commerce de chaussures (**Inova Ecommerce**) développé dans le cadre du cours de **Technologies DevOps** (L2).
 
-Le site fonctionne sans base de données ni espace d'administration : le catalogue est chargé depuis un fichier JSON local, et le panier ainsi que l'historique des commandes confirmées sont gérés en session PHP.
+Le site fonctionne sans base de données ni espace d'administration : le catalogue est chargé depuis un fichier JSON local (`frontend/src/data.json`), et le panier ainsi que l'historique des commandes confirmées sont gérés en session PHP.
 
 ## Auteurs
 
@@ -22,7 +26,7 @@ Le site fonctionne sans base de données ni espace d'administration : le catalog
   <a href="https://github.com/inovachrist-eng/mini-e-commerce_uiya/releases/tag/v1.0.0">Voir la Release 1 (v1.0.0) sur GitHub</a>
 </p>
 
-Pour lancer le site en 30 secondes depuis l'archive `.zip` :
+Pour lancer le site en 30 secondes depuis l'archive `.zip` (vérifiable avec `SHA256SUMS.txt` fourni dans la release) :
 
 ```bash
 unzip mini-e-commerce-docker.zip
@@ -35,32 +39,41 @@ Ouvrir ensuite `http://localhost:8080/` dans le navigateur.
 ## Fonctionnalités
 
 - **Accueil / Catalogue (`index.php`)** : affichage des 3 catégories (22 chaussures), ajout au panier et réglage direct des quantités (`-` / `+`)
-- **Panier (`panier.php`)** : compteur d'articles, liste détaillée, modification des quantités, suppression, vidage et total en FCFA
+- **Panier (`panier.php`)** : compteur d'articles, liste détaillée, modification des quantités, suppression, vidage et calcul du total en FCFA
 - **Confirmation (`confirmer.php`)** : récapitulatif et validation du panier (archivage dans `$_SESSION['historique']` puis vidage du panier)
 - **Historique (`historique.php`)** : consultation des commandes confirmées de la session
-- **Navigation commune (`header.php`, `footer.php`)** : badge dynamique du panier et accès direct à l'historique
+- **Navigation commune (`header.php`, `footer.php`)** : badge dynamique du panier, accès direct à l'historique et compteur de commandes
 
 ## Arborescence
 
 ```text
-Projet_groupe/
-├── croquis/                           # Maquettes HTML (Tailwind CDN)
-│   ├── index.html                     # Maquette accueil / catalogue
-│   ├── panier.html                    # Maquette panier
-│   ├── confirmer.html                 # Maquette confirmation
-│   └── public/image/                  # Images des maquettes
+mini-e-commerce_uiya/
+├── .github/
+│   └── workflows/
+│       ├── frontend-ci.yml            # Lint PHP, validation JSON/images, build Tailwind, tests panier
+│       ├── docker-pr.yml              # Contrôles sécurité Dockerfile, build, smoke test HTTP & artifact .tar
+│       └── docker-release.yml         # Build, smoke test, export .zip + SHA256SUMS.txt sur tag v*
+├── croquis/                           # Maquettes HTML statiques (Tailwind CDN)
+│   ├── index.html
+│   ├── panier.html
+│   ├── confirmer.html
+│   └── public/image/
+├── docker/                            # Configuration de conteneurisation sécurisée
+│   ├── Dockerfile                     # Build multi-stage (Node 22 + PHP 8.3 Alpine non-root)
+│   ├── php.ini                        # Durcissement PHP et sessions dans /tmp
+│   └── router.php                     # Routeur PHP bloquant /data.json, /includes/ et /components/ (403)
 ├── frontend/                          # Application PHP + Tailwind CSS v4
-│   ├── input.css                      # Point d'entrée Tailwind CSS
-│   ├── package.json                   # Scripts npm (dev / build)
+│   ├── input.css                      # Police Google Fonts (Poppins), @theme, @layer base et @layer components
+│   ├── package.json                   # Scripts npm (dev / build / serve)
 │   └── src/
 │       ├── index.php                  # Redirection vers pages/index.php
 │       ├── data.json                  # Catalogue (3 catégories, 22 produits)
 │       ├── style.css                  # CSS compilé par Tailwind
 │       ├── components/
 │       │   ├── header.php             # Barre de navigation + compteur panier
-│       │   └── footer.php             # Pied de page minimaliste
+│       │   └── footer.php             # Pied de page
 │       ├── includes/
-│       │   └── cart-gestion.php       # Logique panier et historique en session
+│       │   └── cart-gestion.php       # Logique panier, historique et helpers URL/échappement
 │       ├── pages/
 │       │   ├── index.php              # Boutique / catalogue
 │       │   ├── panier.php             # Panier
@@ -69,7 +82,10 @@ Projet_groupe/
 │       └── public/image/
 │           ├── home1.jpeg             # Visuel d'accueil
 │           └── chaussures/            # 22 photos produits
-└── data.json.example                  # Exemple de structure JSON
+├── .dockerignore                      # Exclusions du contexte de build Docker
+├── data.json.example                  # Exemple de structure JSON
+├── docker-compose.yml                 # Orchestration locale durcie (read_only, tmpfs, cap_drop ALL)
+└── README.md                          # Documentation principale
 ```
 
 ## Stack technique
@@ -77,17 +93,27 @@ Projet_groupe/
 | Couche | Technologie |
 | --- | --- |
 | Maquettes | HTML5, Tailwind CSS (CDN) |
-| Frontend | PHP 8+ (sessions natives), Tailwind CSS v4 (`@tailwindcss/cli`, Node.js) |
+| Frontend | PHP 8+ (sessions natives), Tailwind CSS v4 (`@tailwindcss/cli`, `@layer components`), Google Fonts (`Poppins`) |
 | Données | Fichier JSON local (`frontend/src/data.json`) + sessions PHP (pas de SGBD) |
+| Conteneurisation | Docker multi-stage (`node:22-slim` → `php:8.3-cli-alpine`), Docker Compose |
+| CI/CD | GitHub Actions (`Frontend CI`, `Docker PR`, `Docker Release`) |
 
 ## Lancer le projet
 
 ### Prérequis
 
-- PHP 8+ (`php -v`)
-- Node.js 18+ (pour compiler Tailwind CSS dans `frontend/`)
+- **Avec Docker** : Docker Engine / Docker Desktop (et Docker Compose)
+- **En local sans Docker** : PHP 8+ (`php -v`) et Node.js 18+ (`npm run build` pour compiler Tailwind CSS)
 
-### Frontend (`frontend/`)
+### Lancer avec Docker (recommandé)
+
+```bash
+docker compose up --build
+```
+
+Ouvrir `http://localhost:8080/` (redirige vers `/pages/index.php`). Pour arrêter : `docker compose down`.
+
+### Frontend (`frontend/`) sans Docker
 
 ```bash
 cd frontend
@@ -107,13 +133,19 @@ php -S localhost:8000
 
 Ouvrir `http://localhost:8000/index.html`.
 
-### Lancer avec Docker
+## Sécurité Docker et CI/CD
 
-```bash
-docker compose up --build
-```
+### Durcissement du conteneur (`docker/` et `docker-compose.yml`)
+- **Build multi-stage** : compilation Tailwind avec `node:22-slim`, puis image finale légère `php:8.3-cli-alpine` sans Node.js ni `node_modules`.
+- **Exécution non-root** : utilisateur dédié `appuser` (UID/GID `10001`).
+- **Système de fichiers en lecture seule** : `read_only: true` avec `tmpfs` sur `/tmp` (utilisé pour `session.save_path`), `cap_drop: [ALL]` et `no-new-privileges: true`.
+- **Protection des routes internes** : `docker/router.php` retourne `403 Forbidden` sur `/data.json`, `/includes/`, `/components/`, les fichiers cachés et les traversées de chemin (`..`).
+- **Durcissement PHP** : `docker/php.ini` désactive `expose_php` et `display_errors`, et active `session.cookie_httponly`, `session.cookie_samesite = Lax` et `session.use_strict_mode`.
 
-Ouvrir `http://localhost:8080/` (redirige vers `/pages/index.php`). Pour arrêter : `docker compose down`.
+### Pipelines GitHub Actions (`.github/workflows/`)
+- **`frontend-ci.yml`** : vérifie la syntaxe PHP (`php -l`), valide `data.json` et la présence des 22 images, compile Tailwind CSS, teste la logique panier/historique et effectue un smoke test HTTP.
+- **`docker-pr.yml`** : audite le `Dockerfile` (non-root, tags explicites, absence de secrets), construit l'image, lance les tests HTTP et publie l'archive `.tar` + `SHA256SUMS.txt` en artifact de PR.
+- **`docker-release.yml`** : déclenché sur les tags `v*`, publie automatiquement la GitHub Release avec `mini-e-commerce-docker.zip` (`mini-e-commerce-image.tar` + `INSTALL.txt`) et `SHA256SUMS.txt`.
 
 ## Structure des données (`frontend/src/data.json`)
 
@@ -141,9 +173,12 @@ Ouvrir `http://localhost:8080/` (redirige vers `/pages/index.php`). Pour arrête
 
 - [x] Maquettes HTML (`index`, `panier`, `confirmer`)
 - [x] Catalogue JSON et 22 photos produits
-- [x] Compilation Tailwind CSS v4 dans `frontend/`
+- [x] Compilation Tailwind CSS v4, `@layer components` et police Google Fonts (`Poppins`)
 - [x] Composants communs (`header`, `footer`) et pages PHP (`index`, `panier`, `confirmer`, `historique`)
 - [x] Gestion du panier et de l'historique en session PHP (`includes/cart-gestion.php`)
+- [x] Conteneurisation Docker sécurisée et orchestration `docker-compose.yml`
+- [x] Pipelines CI/CD GitHub Actions (`Frontend CI`, `Docker PR`, `Docker Release`)
+- [x] Publication de la Release 1 (`v1.0.0`) avec archive `.zip` et empreinte `SHA256SUMS.txt`
 
 ## Licence
 
