@@ -1,0 +1,107 @@
+name: Docker PR
+
+on:
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-pr:
+    name: Build et vérification Docker (PR)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Contrôles statiques de sécurité Docker
+        run: |
+          test -f docker/Dockerfile
+          test -f .dockerignore
+
+          if ! grep -Eq '^[[:space:]]*USER[[:space:]]+appuser' docker/Dockerfile; then
+            echo "Erreur : USER appuser manquant dans docker/Dockerfile"
+            exit 1
+          fi
+          if grep -Eq '^[[:space:]]*USER[[:space:]]+(root|0)[[:space:]]*$' docker/Dockerfile; then
+            echo "Erreur : utilisateur root interdit dans docker/Dockerfile"
+            exit 1
+          fi
+          if ! grep -Fq '0.0.0.0:8080' docker/Dockerfile; then
+            echo "Erreur : écoute 0.0.0.0:8080 requise dans docker/Dockerfile"
+            exit 1
+          fi
+          if grep -Eq 'package-lock\.json|node_modules' docker/Dockerfile; then
+            echo "Erreur : package-lock.json ou node_modules ne doit pas être copié dans docker/Dockerfile"
+            exit 1
+          fi
+          if grep -Eqi '^FROM[[:space:]]+[^[:space:]:]+([[:space:]]|$)|:latest' docker/Dockerfile; then
+            echo "Erreur : toutes les images FROM doivent avoir un tag explicite (pas de latest)"
+            exit 1
+          fi
+          if git ls-files | grep -Eq '(^|/)\.env|\.pem$|\.key$'; then
+            echo "Erreur : fichier sensible détecté dans Git"
+            exit 1
+          fi
+          if git grep -Eq 'BEGIN (RSA |OPENSSH |EC )?PRIVATE KEY' -- docker/ frontend/; then
+            echo "Erreur : clé privée détectée dans le dépôt"
+            exit 1
+          fi
+          echo "Contrôles statiques Dockerfile OK."
+
+      - name: Build de l'image Docker
+        run: docker build -f docker/Dockerfile -t mini-e-commerce:pr .
+
+      - name: Smoke test HTTP et vérification non-root
+        run: |
+          CONTAINER_ID=$(docker run -d --read-only --tmpfs /tmp:rw,noexec,nosuid,mode=1777 --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:8080:8080 mini-e-commerce:pr)
+          trap 'docker rm -f "$CONTAINER_ID" >/dev/null 2>&1 || true' EXIT
+
+          UID_VAL=$(docker exec "$CONTAINER_ID" id -u)
+          echo "Container UID: $UID_VAL"
+          if [ "$UID_VAL" = "0" ]; then
+            echo "Erreur : le conteneur tourne en root"
+            exit 1
+          fi
+
+          docker exec "$CONTAINER_ID" php -l /app/router.php
+
+          ready=0
+          for _ in $(seq 1 15); do
+            if curl -s -o /dev/null http://127.0.0.1:8080/pages/index.php; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != "1" ]; then
+            echo "Erreur : le serveur PHP dans Docker n'a pas démarré à temps"
+            docker logs "$CONTAINER_ID"
+            exit 1
+          fi
+
+          for url in / /pages/index.php /pages/panier.php /pages/confirmer.php /pages/historique.php /style.css; do
+            code=$(curl -sL -o /tmp/page.out -w "%{http_code}" "http://127.0.0.1:8080${url}")
+            echo "$url -> HTTP $code"
+            if [ "$code" != "200" ]; then
+              docker logs "$CONTAINER_ID"
+              exit 1
+            fi
+            if [ "$url" != "/style.css" ] && grep -Eq "Fatal error|Parse error|Warning:|Notice:" /tmp/page.out; then
+              echo "Erreur PHP détectée sur $url"
+              exit 1
+            fi
+          done
+
+          for blocked in /data.json /includes/cart-gestion.php /components/header.php; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8080${blocked}")
+            echo "$blocked -> HTTP $code"
+            if [ "$code" != "403" ]; then
+              echo "Erreur : $blocked devrait retourner 403 (reçu $code)"
+              exit 1
+            fi
+          done
