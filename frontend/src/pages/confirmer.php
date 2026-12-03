@@ -22,25 +22,25 @@ $total      = cart_total();
   <link rel="stylesheet" href="<?= e(asset_url('style.css')) ?>">
 </head>
 
-<body class="min-h-screen w-full bg-blue-950/10 flex flex-col">
+<body class="page-body">
 
   <?php include __DIR__ . '/../components/header.php'; ?>
 
-  <main class="flex-1 w-full pt-24 pb-8 px-4 sm:px-8 md:px-12 lg:px-16 flex flex-col gap-6">
+  <main class="page-main">
 
-    <section class="w-full max-w-3xl mx-auto border rounded-xl bg-white/60 p-6 flex flex-col gap-6 shadow-sm">
-      <h1 class="font-bold text-3xl uppercase text-blue-800 text-center">Confirmer le panier</h1>
+    <section class="section-card max-w-3xl mx-auto bg-white/60">
+      <h1 class="page-title text-center">Confirmer le panier</h1>
 
       <?php if (empty($items)): ?>
         <div class="py-8 text-center space-y-4">
           <p class="text-lg text-gray-700">Votre panier est vide, il n'y a rien à confirmer.</p>
           <div class="flex flex-wrap justify-center gap-3">
             <a href="<?= e(page_url('index.php')) ?>#product"
-               class="inline-flex items-center justify-center rounded-md bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors">
+               class="btn-primary">
               Retour à la boutique
             </a>
             <a href="<?= e(page_url('historique.php')) ?>"
-               class="inline-flex items-center justify-center rounded-md border border-blue-600 px-6 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-50 transition-colors">
+               class="btn-outline-primary">
               Voir l'historique
             </a>
           </div>
@@ -75,7 +75,7 @@ $total      = cart_total();
 
         <form method="POST" action="<?= e(page_url('confirmer.php')) ?>" class="flex flex-wrap items-center justify-center gap-4 pt-2">
           <button type="submit" name="confirmer" value="oui"
-                  class="rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors cursor-pointer">
+                  class="btn-primary py-3">
             Oui, confirmer le panier
           </button>
 

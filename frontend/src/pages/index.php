@@ -30,11 +30,11 @@ $categories = cart_catalogue();
   <link rel="stylesheet" href="<?= e(asset_url('style.css')) ?>">
 </head>
 
-<body class="min-h-screen w-full bg-blue-950/10 flex flex-col">
+<body class="page-body">
 
   <?php include __DIR__ . '/../components/header.php'; ?>
 
-  <main class="min-h-screen w-full border-black pt-24 pb-8 px-4 sm:px-8 md:px-12 lg:px-16 flex flex-col gap-3">
+  <main class="min-h-screen w-full border-black pt-24 pb-8 page-px flex flex-col gap-3">
 
     <section class="w-full min-h-[80vh] lg:h-[80vh] border rounded-xl flex flex-col lg:flex-row gap-3 p-4">
 
@@ -49,7 +49,7 @@ $categories = cart_catalogue();
         </ul>
 
         <a href="#product"
-          class="inline-flex w-fit items-center justify-center rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2">
+          class="btn-primary w-fit py-3">
           Commandez maintenant
         </a>
       </div>
@@ -78,7 +78,7 @@ $categories = cart_catalogue();
               ?>
 
               <div id="prod-<?= $cat['id'] ?>-<?= $p['id'] ?>"
-                   class="w-75 border rounded-lg bg-white/80 p-4 shrink-0 flex flex-col gap-2 shadow-sm scroll-mt-28">
+                   class="w-75 item-card shrink-0 flex flex-col gap-2 scroll-mt-28">
                 <img src="<?= e($img) ?>" alt="<?= e($p['name']) ?>"
                      class="w-full aspect-square object-cover rounded">
                 <h4 class="font-semibold mt-1 text-base"><?= e($p['name']) ?></h4>
@@ -90,7 +90,7 @@ $categories = cart_catalogue();
                     <input type="hidden" name="cat_id" value="<?= $cat['id'] ?>">
                     <input type="hidden" name="prod_id" value="<?= $p['id'] ?>">
                     <button type="submit" name="action" value="add"
-                            class="w-full rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 cursor-pointer">
+                            class="btn-primary w-full px-4 py-2">
                       Ajouter au panier
                     </button>
                   </form>
@@ -100,16 +100,16 @@ $categories = cart_catalogue();
                     <input type="hidden" name="prod_id" value="<?= $p['id'] ?>">
 
                     <button type="submit" name="action" value="minus"
-                            class="w-10 h-10 rounded-md bg-red-600 text-white font-bold text-lg hover:bg-red-700 cursor-pointer">
+                            class="btn-qty-minus w-10 h-10 text-lg">
                       -
                     </button>
 
-                    <span class="flex-1 text-center font-bold text-base bg-blue-50 border rounded-md py-1.5">
+                    <span class="input-qty flex-1 py-1.5">
                       <?= $qty ?>
                     </span>
 
                     <button type="submit" name="action" value="add"
-                            class="w-10 h-10 rounded-md bg-blue-600 text-white font-bold text-lg hover:bg-blue-700 cursor-pointer">
+                            class="btn-qty-plus w-10 h-10 text-lg">
                       +
                     </button>
                   </form>
