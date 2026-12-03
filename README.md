@@ -62,6 +62,8 @@ mini-e-commerce_uiya/
 │   ├── Dockerfile                     # Build multi-stage (Node 22 + PHP 8.3 Alpine non-root)
 │   ├── php.ini                        # Durcissement PHP et sessions dans /tmp
 │   └── router.php                     # Routeur PHP bloquant /data.json, /includes/ et /components/ (403)
+├── docs/
+│   └── DOCUMENTATION.md               # Documentation technique complète et historique du projet
 ├── frontend/                          # Application PHP + Tailwind CSS v4
 │   ├── input.css                      # Police Google Fonts (Poppins), @theme, @layer base et @layer components
 │   ├── package.json                   # Scripts npm (dev / build / serve)
@@ -179,6 +181,10 @@ Ouvrir `http://localhost:8000/index.html`.
 - [x] Conteneurisation Docker sécurisée et orchestration `docker-compose.yml`
 - [x] Pipelines CI/CD GitHub Actions (`Frontend CI`, `Docker PR`, `Docker Release`)
 - [x] Publication de la Release 1 (`v1.0.0`) avec archive `.zip` et empreinte `SHA256SUMS.txt`
+
+## Documentation complète
+
+Pour une explication détaillée de l'architecture, des pages PHP, de `cart-gestion.php`, du design system Tailwind, de la sécurité Docker, des pipelines CI/CD et de l'historique complet du projet, consulter [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Licence
 
