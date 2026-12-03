@@ -3,6 +3,7 @@
 [![Frontend CI](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/frontend-ci.yml)
 [![Docker PR](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/docker-pr.yml/badge.svg)](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/docker-pr.yml)
 [![Docker Release](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/docker-release.yml/badge.svg)](https://github.com/inovachrist-eng/mini-e-commerce_uiya/actions/workflows/docker-release.yml)
+[![Release v1.0.2](https://img.shields.io/badge/Release-v1.0.2-2496ED)](https://github.com/inovachrist-eng/mini-e-commerce_uiya/releases/tag/v1.0.2)
 
 Mini site e-commerce de chaussures (**Inova Ecommerce**) développé dans le cadre du cours de **Technologies DevOps** (L2).
 
@@ -14,16 +15,17 @@ Le site fonctionne sans base de données ni espace d'administration : le catalog
 - **Dione Al Moustapha**
 - **Koffi Gnessoa Kouakou Jean Ézéchiel**
 
-## Télécharger l'image Docker (Release 1)
+## Télécharger l'image Docker (v1.0.2)
 
 <p align="center">
   <a href="https://github.com/inovachrist-eng/mini-e-commerce_uiya/releases/latest/download/mini-e-commerce-docker.zip">
-    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger%20Release%201-Docker%20.zip-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Télécharger la Release 1 (Docker .zip)">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger%20v1.0.2-Docker%20.zip-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Télécharger la version v1.0.2 (Docker .zip)">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/inovachrist-eng/mini-e-commerce_uiya/releases/tag/v1.0.0">Voir la Release 1 (v1.0.0) sur GitHub</a>
+  <a href="https://github.com/inovachrist-eng/mini-e-commerce_uiya/releases/tag/v1.0.2">Voir la Release v1.0.2 sur GitHub</a> ·
+  <a href="https://github.com/inovachrist-eng/mini-e-commerce_uiya/releases">Toutes les releases</a>
 </p>
 
 Pour lancer le site en 30 secondes depuis l'archive `.zip` (vérifiable avec `SHA256SUMS.txt` fourni dans la release) :
@@ -31,7 +33,7 @@ Pour lancer le site en 30 secondes depuis l'archive `.zip` (vérifiable avec `SH
 ```bash
 unzip mini-e-commerce-docker.zip
 docker load -i mini-e-commerce-image.tar
-docker run --rm -p 8080:8080 mini-e-commerce:v1.0.0
+docker run --rm -p 8080:8080 mini-e-commerce:v1.0.2
 ```
 
 Ouvrir ensuite `http://localhost:8080/` dans le navigateur.
@@ -180,7 +182,8 @@ Ouvrir `http://localhost:8000/index.html`.
 - [x] Gestion du panier et de l'historique en session PHP (`includes/cart-gestion.php`)
 - [x] Conteneurisation Docker sécurisée et orchestration `docker-compose.yml`
 - [x] Pipelines CI/CD GitHub Actions (`Frontend CI`, `Docker PR`, `Docker Release`)
-- [x] Publication de la Release 1 (`v1.0.0`) avec archive `.zip` et empreinte `SHA256SUMS.txt`
+- [x] Publication des Releases Docker (`v1.0.0`, `v1.0.2`) avec archive `.zip` et empreinte `SHA256SUMS.txt`
+- [x] Documentation technique complète (`docs/DOCUMENTATION.md`)
 
 ## Documentation complète
 
