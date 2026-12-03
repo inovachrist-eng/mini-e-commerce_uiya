@@ -1,0 +1,10 @@
+.git
+.github
+croquis
+frontend/node_modules
+frontend/package-lock.json
+*.md
+.env*
+*.zip
+*.tar
+docker-compose.yml
