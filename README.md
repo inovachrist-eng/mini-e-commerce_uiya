@@ -4,6 +4,12 @@ Mini site e-commerce de chaussures (**Inova Ecommerce**) développé dans le cad
 
 Le site fonctionne sans base de données ni espace d'administration : le catalogue est chargé depuis un fichier JSON local, et le panier ainsi que l'historique des commandes confirmées sont gérés en session PHP.
 
+## Auteurs
+
+- **Kouadio Ahibé Christ Famien**
+- **Dione Al Moustapha**
+- **Koffi Gnessoa Kouakou Jean Ézéchiel**
+
 ## Télécharger l'image Docker (Release 1)
 
 <p align="center">
@@ -138,12 +144,6 @@ Ouvrir `http://localhost:8080/` (redirige vers `/pages/index.php`). Pour arrête
 - [x] Compilation Tailwind CSS v4 dans `frontend/`
 - [x] Composants communs (`header`, `footer`) et pages PHP (`index`, `panier`, `confirmer`, `historique`)
 - [x] Gestion du panier et de l'historique en session PHP (`includes/cart-gestion.php`)
-
-## Auteurs
-
-- Kouadio Ahibé Christ Famien
-- Dione Al Moustapha
-- Koffi Gnessoa Kouakou Jean Ézéchiel
 
 ## Licence
 
