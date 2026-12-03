@@ -10,3 +10,65 @@
     @apply font-sans text-blue-950 antialiased;
   }
 }
+
+@layer components {
+  /* Mise en page et espacements récurrents */
+  .page-px {
+    @apply px-4 sm:px-8 md:px-12 lg:px-16;
+  }
+
+  .page-body {
+    @apply min-h-screen w-full bg-blue-950/10 flex flex-col;
+  }
+
+  .page-main {
+    @apply flex-1 w-full pt-24 pb-8 px-4 sm:px-8 md:px-12 lg:px-16 flex flex-col gap-6;
+  }
+
+  /* Conteneurs et titres */
+  .section-card {
+    @apply w-full border rounded-xl bg-white/50 p-6 flex flex-col gap-6 shadow-sm;
+  }
+
+  .item-card {
+    @apply border rounded-lg bg-white/80 p-4 shadow-sm;
+  }
+
+  .page-title {
+    @apply font-bold text-3xl uppercase text-blue-800;
+  }
+
+  /* Boutons récurrents */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 cursor-pointer;
+  }
+
+  .btn-outline-primary {
+    @apply inline-flex items-center justify-center rounded-md border border-blue-600 px-6 py-2.5 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50 cursor-pointer;
+  }
+
+  .btn-outline-danger {
+    @apply inline-flex items-center justify-center rounded-md border border-red-600 px-5 py-2.5 text-sm font-semibold text-red-600 transition-colors hover:bg-red-50 cursor-pointer;
+  }
+
+  .btn-qty-minus {
+    @apply w-9 h-9 rounded-md bg-red-600 text-white font-bold transition-colors hover:bg-red-700 cursor-pointer;
+  }
+
+  .btn-qty-plus {
+    @apply w-9 h-9 rounded-md bg-blue-600 text-white font-bold transition-colors hover:bg-blue-700 cursor-pointer;
+  }
+
+  /* Composants pour les champs / inputs */
+  .input-label {
+    @apply block text-sm font-medium text-blue-950 mb-1;
+  }
+
+  .input-field {
+    @apply w-full rounded-md border border-blue-950/20 bg-white px-3.5 py-2 text-sm text-blue-950 placeholder:text-gray-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20;
+  }
+
+  .input-qty {
+    @apply min-w-10 text-center font-bold bg-blue-50 border border-blue-950/20 rounded-md py-1 px-2 text-blue-950;
+  }
+}
