@@ -3,7 +3,7 @@ require_once __DIR__ . '/../includes/cart-gestion.php';
 $nbPanier = cart_count();
 $nbHistorique = count(historique_list());
 ?>
-<header class="fixed z-99 top-4 w-full px-6 sm:px-8 md:px-12 lg:px-16">
+<header class="fixed z-99 top-4 w-full page-px">
   <div class="w-full flex items-center justify-between px-6 py-3 bg-white/60 backdrop-blur-2xl shadow-xl rounded-full">
     <a href="<?= e(page_url('index.php')) ?>" class="font-bold uppercase text-xl text-blue-950">Inova Ecommerce</a>
 

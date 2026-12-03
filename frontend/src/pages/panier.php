@@ -35,15 +35,15 @@ $total      = cart_total();
   <link rel="stylesheet" href="<?= e(asset_url('style.css')) ?>">
 </head>
 
-<body class="min-h-screen w-full bg-blue-950/10 flex flex-col">
+<body class="page-body">
 
   <?php include __DIR__ . '/../components/header.php'; ?>
 
-  <main class="flex-1 w-full pt-24 pb-8 px-4 sm:px-8 md:px-12 lg:px-16 flex flex-col gap-6">
+  <main class="page-main">
 
-    <section class="w-full border rounded-xl bg-white/50 p-6 flex flex-col gap-6 shadow-sm">
+    <section class="section-card">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b pb-4">
-        <h1 class="font-bold text-3xl uppercase text-blue-800">Mon Panier</h1>
+        <h1 class="page-title">Mon Panier</h1>
         <p class="text-base font-semibold text-blue-950">
           Nombre d'articles :
           <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full bg-blue-600 text-white text-sm font-bold">
@@ -56,7 +56,7 @@ $total      = cart_total();
         <div class="py-12 text-center space-y-4">
           <p class="text-lg text-gray-700">Votre panier est vide pour le moment.</p>
           <a href="<?= e(page_url('index.php')) ?>#product"
-             class="inline-flex items-center justify-center rounded-md bg-blue-600 px-6 py-3 text-sm font-semibold text-white hover:bg-blue-700 transition-colors">
+             class="btn-primary py-3">
             Parcourir les produits
           </a>
         </div>
@@ -67,7 +67,7 @@ $total      = cart_total();
               $p   = $item['produit'];
               $img = cart_img($p['image']);
             ?>
-            <div class="border rounded-lg bg-white/80 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+            <div class="item-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div class="flex items-center gap-4">
                 <img src="<?= e($img) ?>" alt="<?= e($p['name']) ?>"
                      class="w-20 h-20 object-cover rounded border shrink-0">
@@ -86,16 +86,16 @@ $total      = cart_total();
                   <input type="hidden" name="prod_id" value="<?= $item['prodId'] ?>">
 
                   <button type="submit" name="action" value="minus"
-                          class="w-9 h-9 rounded-md bg-red-600 text-white font-bold hover:bg-red-700 cursor-pointer">
+                          class="btn-qty-minus">
                     -
                   </button>
 
-                  <span class="min-w-10 text-center font-bold bg-blue-50 border rounded-md py-1 px-2">
+                  <span class="input-qty">
                     <?= $item['qty'] ?>
                   </span>
 
                   <button type="submit" name="action" value="add"
-                          class="w-9 h-9 rounded-md bg-blue-600 text-white font-bold hover:bg-blue-700 cursor-pointer">
+                          class="btn-qty-plus">
                     +
                   </button>
                 </form>
@@ -128,13 +128,13 @@ $total      = cart_total();
           <div class="flex flex-wrap items-center gap-3">
             <form method="POST" action="<?= e(page_url('panier.php')) ?>">
               <button type="submit" name="action" value="clear"
-                      class="rounded-md border border-red-600 px-5 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors cursor-pointer">
+                      class="btn-outline-danger">
                 Vider le panier
               </button>
             </form>
 
             <a href="<?= e(page_url('confirmer.php')) ?>"
-               class="inline-flex items-center justify-center rounded-md bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition-colors">
+               class="btn-primary">
               Confirmer le panier
             </a>
           </div>
