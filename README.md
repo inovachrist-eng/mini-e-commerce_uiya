@@ -4,6 +4,28 @@ Mini site e-commerce de chaussures (**Inova Ecommerce**) développé dans le cad
 
 Le site fonctionne sans base de données ni espace d'administration : le catalogue est chargé depuis un fichier JSON local, et le panier ainsi que l'historique des commandes confirmées sont gérés en session PHP.
 
+## Télécharger l'image Docker (Release 1)
+
+<p align="center">
+  <a href="https://github.com/inovachrist-eng/mini-e-commerce_uiya/releases/latest/download/mini-e-commerce-docker.zip">
+    <img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger%20Release%201-Docker%20.zip-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Télécharger la Release 1 (Docker .zip)">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/inovachrist-eng/mini-e-commerce_uiya/releases/tag/v1.0.0">Voir la Release 1 (v1.0.0) sur GitHub</a>
+</p>
+
+Pour lancer le site en 30 secondes depuis l'archive `.zip` :
+
+```bash
+unzip mini-e-commerce-docker.zip
+docker load -i mini-e-commerce-image.tar
+docker run --rm -p 8080:8080 mini-e-commerce:v1.0.0
+```
+
+Ouvrir ensuite `http://localhost:8080/` dans le navigateur.
+
 ## Fonctionnalités
 
 - **Accueil / Catalogue (`index.php`)** : affichage des 3 catégories (22 chaussures), ajout au panier et réglage direct des quantités (`-` / `+`)
